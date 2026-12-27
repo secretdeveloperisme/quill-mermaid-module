@@ -25,6 +25,7 @@
   "scripts": {
     "clean": "rm -rf dist",
     "dev": "webpack serve --config webpack.demo.config.js",
+    "build:playground": "webpack --config webpack.playground.config.js",
     "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly",
     "build": "npm run clean && npm run build:types && webpack --config webpack.config.js",
     "typecheck": "tsc --noEmit",

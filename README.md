@@ -21,7 +21,7 @@ A Quill.js module for inserting, editing, and viewing Mermaid diagrams directly 
 ```ts
 import Quill from 'quill';
 import MermaidModule from 'quill-mermaid-module';
-import 'quill-mermaid-module/dist/style.css';
+import 'quill-mermaid-module/dist/quill-mermaid-style.css';
 
 Quill.register('modules/mermaid', MermaidModule);
 

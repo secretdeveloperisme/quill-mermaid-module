@@ -90,7 +90,7 @@ export interface MermaidModuleOptions {
 - **Artifacts**:
   - ESM, CJS, and UMD JavaScript bundles
   - TypeScript declaration files (`.d.ts`)
-  - Standalone scoped CSS bundle (`dist/style.css`)
+  - Standalone scoped CSS bundle (`dist/quill-mermaid-style.css`)
 
 ## Testing & Verification Strategy
 

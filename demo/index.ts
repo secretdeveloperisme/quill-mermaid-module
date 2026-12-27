@@ -1,7 +1,7 @@
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 import 'quill/dist/quill.bubble.css';
-import '../src/styles/style.css';
+import '../src/styles/quill-mermaid-style.css';
 import MermaidModule, {
   DEFAULT_TEMPLATES,
   copyTextToClipboard,

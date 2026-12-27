@@ -15,7 +15,7 @@
       "import": "./dist/quill-mermaid-module.esm.js",
       "require": "./dist/quill-mermaid-module.cjs.js"
     },
-    "./dist/style.css": "./dist/style.css"
+    "./dist/quill-mermaid-style.css": "./dist/quill-mermaid-style.css"
   },
   "files": [
     "dist",

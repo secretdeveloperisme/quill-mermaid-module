@@ -36,7 +36,7 @@ const common = {
 const esmConfig = {
   ...common,
   name: 'esm',
-  entry: ['./src/styles/style.css', './src/index.ts'],
+  entry: ['./src/styles/quill-mermaid-style.css', './src/index.ts'],
   experiments: {
     outputModule: true,
   },
@@ -52,7 +52,7 @@ const esmConfig = {
   externals: ['quill', 'parchment', 'mermaid'],
   plugins: [
     new MiniCssExtractPlugin({
-      filename: 'style.css',
+      filename: 'quill-mermaid-style.css',
     }),
   ],
 };

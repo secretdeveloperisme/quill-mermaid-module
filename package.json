@@ -1,0 +1,55 @@
+{
+  "name": "quill-mermaid-module",
+  "version": "0.1.0",
+  "description": "A Quill.js v2+ module for inserting, editing, and viewing Mermaid diagrams directly inside a Quill editor.",
+  "license": "MIT",
+  "main": "./dist/quill-mermaid-module.cjs.js",
+  "module": "./dist/quill-mermaid-module.esm.js",
+  "types": "./dist/types/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/quill-mermaid-module.esm.js",
+      "require": "./dist/quill-mermaid-module.cjs.js"
+    },
+    "./dist/style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "dev": "webpack serve --config webpack.demo.config.js",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "npm run clean && npm run build:types && webpack --config webpack.config.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "mermaid": ">=10.0.0",
+    "quill": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "jsdom": "^25.0.1",
+    "mermaid": "^11.4.1",
+    "mini-css-extract-plugin": "^2.9.2",
+    "parchment": "^3.0.0",
+    "quill": "^2.0.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.0"
+  }
+}

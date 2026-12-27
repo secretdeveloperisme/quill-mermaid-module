@@ -27,6 +27,20 @@ export {
 } from './ui/panZoomController';
 export { copyTextToClipboard } from './ui/clipboard';
 export {
+  MermaidClipboard,
+  extractCodeFromElement,
+  extractMermaidFromCodeBlockContainer,
+  extractMermaidFromDiv,
+  extractMermaidFromPre,
+  formatMermaidAsMarkdown,
+  isMermaidLanguageToken,
+  isMermaidPreElement,
+  parseMarkdownMermaidSegments,
+  serializeSelectionPlainText,
+  transformDeltaWithMarkdownMermaid,
+  type MarkdownSegment,
+} from './clipboard/mermaidClipboard';
+export {
   COPY_FEEDBACK_DURATION_MS,
   CSS_CLASSES,
   DATA_MERMAID_ATTR,

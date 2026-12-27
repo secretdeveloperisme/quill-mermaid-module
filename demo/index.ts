@@ -2,7 +2,11 @@ import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 import 'quill/dist/quill.bubble.css';
 import '../src/styles/style.css';
-import MermaidModule, { DEFAULT_TEMPLATES } from '../src/index';
+import MermaidModule, {
+  DEFAULT_TEMPLATES,
+  copyTextToClipboard,
+  formatMermaidAsMarkdown,
+} from '../src/index';
 
 Quill.register('modules/mermaid', MermaidModule);
 
@@ -76,6 +80,26 @@ document.getElementById('insert-invalid')?.addEventListener('click', () => {
 
 document.getElementById('insert-empty')?.addEventListener('click', () => {
   mermaidModule.insertMermaid('');
+});
+
+document.getElementById('paste-html-sample')?.addEventListener('click', () => {
+  const index = Math.max(0, snowQuill.getLength() - 1);
+  snowQuill.clipboard.dangerouslyPasteHTML(
+    index,
+    '<p>Pasted from HTML:</p><pre><code class="language-mermaid">graph LR\n  Clipboard --&gt; MermaidBlot</code></pre>',
+  );
+});
+
+const copyMdSampleBtn = document.getElementById('copy-md-sample');
+copyMdSampleBtn?.addEventListener('click', async () => {
+  const sample = `Here is a pasted Markdown diagram:\n\n${formatMermaidAsMarkdown(DEFAULT_TEMPLATES.pie)}\n\nPress Ctrl/Cmd+V in either editor above!`;
+  const ok = await copyTextToClipboard(sample);
+  if (ok) {
+    copyMdSampleBtn.textContent = 'Copied Markdown! (Ctrl+V to test)';
+    setTimeout(() => {
+      copyMdSampleBtn.textContent = 'Copy Markdown Sample';
+    }, 2000);
+  }
 });
 
 const bubbleQuill = new Quill('#bubble-editor', {

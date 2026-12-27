@@ -8,6 +8,7 @@ import {
   MERMAID_BLOT_NAME,
   MERMAID_CLASS_NAME,
 } from '../constants';
+import { extractCodeFromElement } from '../clipboard/mermaidClipboard';
 import {
   getEditorContext,
   type MermaidEditorContext,
@@ -63,13 +64,13 @@ function escapeHtmlAttr(text: string): string {
 }
 
 function extractRawCode(domNode: HTMLElement): string {
-  const codeNode = domNode.querySelector(
-    'pre.mermaid, pre code.language-mermaid, pre',
+  const codeNode = domNode.querySelector<HTMLElement>(
+    'pre.mermaid, pre code.language-mermaid, pre code.lang-mermaid, pre',
   );
   if (codeNode) {
-    return (codeNode.textContent ?? '').trim();
+    return extractCodeFromElement(codeNode);
   }
-  return (domNode.textContent ?? '').trim();
+  return extractCodeFromElement(domNode);
 }
 
 interface BlotElements {

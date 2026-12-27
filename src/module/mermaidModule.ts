@@ -6,6 +6,7 @@ import {
   MERMAID_ICON_SVG,
   resolveTemplates,
 } from '../constants';
+import { MermaidClipboard } from '../clipboard/mermaidClipboard';
 import {
   registerEditorContext,
   unregisterEditorContext,
@@ -45,6 +46,7 @@ export class MermaidModule extends QuillModule<MermaidModuleOptions> {
 
   private toolbarPicker: ToolbarPicker | null = null;
   private fullscreenModal: FullscreenModal | null = null;
+  private mermaidClipboard: MermaidClipboard | null = null;
   private readOnlyObserver: MutationObserver | null = null;
   private pendingBlotInit: PendingBlotInit | null = null;
   private lastSelection: Range | null = null;
@@ -100,6 +102,7 @@ export class MermaidModule extends QuillModule<MermaidModuleOptions> {
     });
 
     this.quill.on('selection-change', this.handleSelectionChange);
+    this.mermaidClipboard = new MermaidClipboard(this.quill);
     this.setupReadOnlyObserver();
     this.syncExistingBlots();
     this.setupToolbar(toolbar);
@@ -111,6 +114,10 @@ export class MermaidModule extends QuillModule<MermaidModuleOptions> {
 
   public getFullscreenModal(): FullscreenModal | null {
     return this.fullscreenModal;
+  }
+
+  public getClipboard(): MermaidClipboard | null {
+    return this.mermaidClipboard;
   }
 
   public insertMermaid(code: string, range?: Range | null): void {
@@ -208,6 +215,8 @@ export class MermaidModule extends QuillModule<MermaidModuleOptions> {
 
   public destroy(): void {
     this.quill.off('selection-change', this.handleSelectionChange);
+    this.mermaidClipboard?.destroy();
+    this.mermaidClipboard = null;
     this.readOnlyObserver?.disconnect();
     this.readOnlyObserver = null;
     this.toolbarPicker?.destroy();

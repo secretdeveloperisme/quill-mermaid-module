@@ -48,6 +48,49 @@ const quill = new Quill('#editor', {
 });
 ```
 
+### UMD (Browser `<script>` Tag)
+
+The UMD build does **not** bundle `quill` or `mermaid`, so load them before `quill-mermaid-module.umd.js`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" />
+    <link rel="stylesheet" href="./dist/quill-mermaid-style.css" />
+  </head>
+  <body>
+    <div id="editor"></div>
+
+    <!-- Load Quill and Mermaid first (exposes window.Quill and window.mermaid) -->
+    <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="./dist/quill-mermaid-module.umd.js"></script>
+
+    <script>
+      Quill.register('modules/mermaid', QuillMermaidModule.default);
+
+      const quill = new Quill('#editor', {
+        theme: 'snow',
+        modules: {
+          toolbar: [['bold', 'italic'], ['mermaid']],
+          mermaid: {
+            mermaidConfig: {
+              theme: 'default',
+              securityLevel: 'strict',
+            },
+            defaultMode: 'preview',
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
+```
+
+> If you don't expose `mermaid` on `window`, pass your Mermaid instance explicitly via `modules.mermaid.mermaid`.
+
 ## Tech Stack
 
 - **Quill.js**: v2+ (`peerDependency`)

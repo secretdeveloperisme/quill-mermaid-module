@@ -2,6 +2,22 @@ export type MermaidMode = 'preview' | 'code';
 
 export type QuillThemeName = 'snow' | 'bubble';
 
+export type MermaidFocusTarget = 'none' | 'mode-button' | 'textarea';
+
+export interface CommitCodeOptions {
+  targetMode: MermaidMode;
+  restoreFocus?: MermaidFocusTarget;
+}
+
+export interface PanZoomState {
+  scale: number;
+  x: number;
+  y: number;
+  canZoomIn: boolean;
+  canZoomOut: boolean;
+  pannable: boolean;
+}
+
 export interface MermaidZoomOptions {
   min?: number;
   max?: number;

@@ -106,8 +106,10 @@
       <header>
         <h1>Quill Mermaid Module — Playground</h1>
         <p>
-          Verify Milestone 1: <code>MermaidBlot</code> format, live Mermaid rendering, and the
-          toolbar template picker in both <strong>Snow</strong> and <strong>Bubble</strong> themes.
+          Verify Stage 1 &amp; Stage 2: <code>MermaidBlot</code>, toolbar template picker, inline
+          Code ↔ Preview editing, zoom/pan/fit-to-screen, fullscreen lightbox, copy feedback,
+          undo/redo history isolation, and read-only synchronization in both <strong>Snow</strong>
+          and <strong>Bubble</strong> themes.
         </p>
       </header>
 
@@ -115,6 +117,8 @@
         <div class="card-header">
           <h2>Snow Theme Editor</h2>
           <div class="controls">
+            <button id="undo-btn" type="button">Undo</button>
+            <button id="redo-btn" type="button">Redo</button>
             <button id="toggle-readonly" type="button">Toggle Read-Only (Editable)</button>
             <button id="insert-invalid" type="button">Insert Invalid Diagram</button>
             <button id="insert-empty" type="button">Insert Empty Diagram</button>

@@ -62,6 +62,14 @@ toggleReadOnlyBtn?.addEventListener('click', () => {
 
 const mermaidModule = snowQuill.getModule('mermaid') as MermaidModule;
 
+document.getElementById('undo-btn')?.addEventListener('click', () => {
+  snowQuill.history.undo();
+});
+
+document.getElementById('redo-btn')?.addEventListener('click', () => {
+  snowQuill.history.redo();
+});
+
 document.getElementById('insert-invalid')?.addEventListener('click', () => {
   mermaidModule.insertMermaid('flowchart TD\n  A --> --> B[');
 });
@@ -70,7 +78,7 @@ document.getElementById('insert-empty')?.addEventListener('click', () => {
   mermaidModule.insertMermaid('');
 });
 
-new Quill('#bubble-editor', {
+const bubbleQuill = new Quill('#bubble-editor', {
   theme: 'bubble',
   modules: {
     toolbar: [['bold', 'italic'], ['mermaid']],
@@ -82,3 +90,12 @@ new Quill('#bubble-editor', {
     },
   },
 });
+
+bubbleQuill.setContents([
+  {
+    insert:
+      'Select this sentence to open the Bubble toolbar, or hover the diagram below to edit, zoom, pan, copy, or open fullscreen.\n',
+  },
+  { insert: { mermaid: DEFAULT_TEMPLATES.sequence } },
+  { insert: '\n' },
+]);

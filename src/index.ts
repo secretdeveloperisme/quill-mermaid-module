@@ -8,8 +8,26 @@ export {
   registerEditorRenderer,
   unregisterEditorRenderer,
 } from './renderer/mermaidRenderer';
+export {
+  getEditorContext,
+  registerEditorContext,
+  unregisterEditorContext,
+  type MermaidBlotLike,
+  type MermaidEditorContext,
+  type PendingBlotInit,
+} from './context/editorContext';
 export { ToolbarPicker, type ToolbarPickerOptions } from './ui/toolbarPicker';
 export {
+  FullscreenModal,
+  type FullscreenModalOptions,
+} from './ui/fullscreenModal';
+export {
+  PanZoomController,
+  type PanZoomControllerOptions,
+} from './ui/panZoomController';
+export { copyTextToClipboard } from './ui/clipboard';
+export {
+  COPY_FEEDBACK_DURATION_MS,
   CSS_CLASSES,
   DATA_MERMAID_ATTR,
   DEFAULT_MERMAID_CONFIG,
@@ -23,10 +41,13 @@ export {
   resolveTemplates,
 } from './constants';
 export type {
+  CommitCodeOptions,
+  MermaidFocusTarget,
   MermaidMode,
   MermaidModuleOptions,
   MermaidTemplateItem,
   MermaidZoomOptions,
+  PanZoomState,
   QuillThemeName,
   RenderResult,
   ResolvedMermaidZoomOptions,
